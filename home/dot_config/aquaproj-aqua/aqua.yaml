@@ -68,7 +68,7 @@ packages:
     tags:
       - default
       - required
-  - name: dandavison/delta@0.22.0 # renovate: depName=dandavison/delta
+  - name: dandavison/delta@0.23.0 # renovate: depName=dandavison/delta
     tags:
       - default
       - required
