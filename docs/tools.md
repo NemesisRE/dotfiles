@@ -11,7 +11,7 @@ All core CLI tools are declared centrally in [`home/dot_config/aquaproj-aqua/aqu
 | Category | Primary Tools | Role / Description |
 | :--- | :--- | :--- |
 | **Dotfiles & Packages** | `chezmoi`, `aqua`, `sheldon` | Declarative system state & tool management |
-| **Shell & History** | `oh-my-posh`, `atuin`, `fzf`, `zoxide`, `carapace` | Prompt, encrypted history sync, fuzzy search, smart cd, multi-shell completion |
+| **Shell & History** | `oh-my-posh`, `atuin`, `fzf`, `zoxide`, `carapace`, `lig` | Prompt, encrypted history sync, fuzzy search, smart cd, multi-shell completion; `lig` is the opt-in completion popup (`shell.lig.enabled`, see [shells.md](shells.md)) |
 | **CLI Replacements** | `lsd`, `bat`, `delta`, `ripgrep`, `fd`, `procs` (`pst`) | Modern, colored replacements for `ls`, `cat`, `diff`, `grep`, `find`, `ps auxf` |
 | **Multiplexer** | `zellij` | Builtin modern terminal workspace & multiplexer |
 | **File Management** | `yazi` (`yy`) | Fast async terminal file manager with custom plugins |

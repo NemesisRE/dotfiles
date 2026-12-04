@@ -4,8 +4,8 @@ shell:
   wsl_multiplexer: false
   # Experimental, opt-in (zsh, bash and PowerShell): lig (github.com/KevenGoncalves/lig)
   # draws an IDE-style completion popup and replaces Carapace, fzf-tab, ble.sh and PowerShell's Tab menu.
-  # Atuin keeps Ctrl+R (lig's own history is switched off). Not installed by this repo:
-  # get the binary from its releases or `brew install kevengoncalves/tap/lig`. See docs/shells.md.
+  # Atuin keeps Ctrl+R (lig's own history is switched off). The binary comes from
+  # aqua (local registry, see aqua.yaml). See docs/shells.md.
   lig:
     enabled: true # TEST BRANCH: on by default so it can be tried; set back to false before merging to main
   ssh:
