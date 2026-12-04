@@ -2,5 +2,11 @@
 shell:
   multiplexer: true
   wsl_multiplexer: false
+  # Experimental, opt-in (zsh and bash on Linux/macOS only): lig (github.com/KevenGoncalves/lig)
+  # draws an IDE-style completion popup and replaces Carapace, fzf-tab and ble.sh.
+  # Atuin keeps Ctrl+R (lig's own history is switched off). Not installed by this repo:
+  # get the binary from its releases or `brew install kevengoncalves/tap/lig`. See docs/shells.md.
+  lig:
+    enabled: true # TEST BRANCH: on by default so it can be tried; set back to false before merging to main
   ssh:
     agent: "default" # options: default, bitwarden, pipe, gpg, 1password (or onepassword), system

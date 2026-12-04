@@ -88,6 +88,21 @@ All five shells share a unified experience designed around modern developer ergo
 - **Cobra bridges**: [`home/dot_config/carapace/choices/`](../home/dot_config/carapace/choices/) makes carapace ask `flux`, `oras`, `stern`, `velero` and `yq` for their own completions (the same files `carapace --choice flux/cobra@bridge` writes).
 - **Cache lag**: bash, zsh, fish and PowerShell only complete command names that were listed in carapace's init snippet, which is cached for 24 hours. A **new** spec or choice therefore appears only after `reload -c` (or the next daily refresh); edits to an existing spec apply immediately. Nushell's snippet is a generic external completer, so it picks up new specs at once.
 
+### lig (experimental)
+
+[lig](https://github.com/KevenGoncalves/lig) is an IDE-style completion popup for the terminal. It is an opt-in experiment for **zsh and bash on Linux/macOS**; the other three shells are unchanged.
+
+Turn it on with `shell.lig.enabled: true` (default in `home/.chezmoidata/shell.yaml`, or your own `[data.shell.lig]` in `~/.config/chezmoi/chezmoi.toml`), then `chezmoi apply`. Install the `lig` binary yourself first (releases page, or `brew install kevengoncalves/tap/lig`); without it, the added lines are skipped.
+
+What changes when it is on:
+
+- `.zshrc` / `.bashrc` run `lig init <shell> pre` right after the interactive guard and `lig init <shell> post` at the very end.
+- Carapace init, the fzf-tab plugin (zsh), ble.sh and the bash Ctrl+Space widget are not loaded.
+- `~/.config/lig/config.toml` is created once with `history = false`, so Atuin keeps <kbd>Ctrl</kbd>+<kbd>r</kbd>.
+- The custom Carapace specs in `home/dot_config/carapace/specs/` are ignored (lig reads Fig-format specs from `~/.config/lig/specs/`); `fish`, `nu` and `pwsh` still use them.
+
+Skip it for one shell with `LIG_DISABLE=1 zsh`. To go back, set the toggle to `false` and apply.
+
 ---
 
 ## ⌨️ Shell Keyboard Shortcuts
@@ -405,6 +420,7 @@ If you have open terminals when the background sync completes:
 | `du` not aliased to dust | Nushell | Unlike `ls`, nu's own `du` is a structured builtin actively used in pipelines (returns a directory-size table) — aliasing over it would break that, not just change formatting. | Not implemented; bash/zsh/fish/PowerShell get `du`→dust, nu users run `dust` directly. |
 | `help` never aliased to tldr | All five shells | Not just nu's case: bash's `help` builtin, fish's doc-browser `help` function, and PowerShell's Get-Help-wrapping `help` function are all real, actively-used commands, not dead weight to shadow. | Not implemented anywhere; run `tldr <command>` directly instead of `help <command>`. |
 | `which`/`touch` fallback functions, `md5`/`sha1`/`sha256` hash wrappers | Only in PowerShell | `which`/`touch` fill a genuine Windows gap (neither binary exists there); `md5`/`sha1`/`sha256` are convenience wrappers around `Get-FileHash` for verifying legacy vendor checksums. Unix shells already have real `touch` (and usually `which`) natively, and these are functions, not aliases to another CLI tool. | Not ported; out of scope for the alias table (see the "New helper functions" carve-out — these are functions, tracked separately from alias parity). |
+| lig completion popup (`shell.lig.enabled`) | Zsh and Bash only (Fish, Nushell, PowerShell keep Carapace) | Experimental opt-in. lig restarts the shell inside its own PTY and draws a popup, which replaces Carapace, fzf-tab (zsh) and ble.sh (bash). Not yet checked against zellij, kitty integration or Windows ConPTY. lig is not in the aqua registry, so this repo does not install it. | Off by default; see "lig (experimental)" below. |
 | Ctrl+Space fzf-tab completion widget | Nushell | Reedline (nu's line editor) has no primitive to replace the edit buffer with an external filter's output — every other shell's widget depends on exactly that. | Not implemented. Carapace's native Reedline completion menu (Tab) is nu's substitute. |
 | `zoxide --cmd cd` (replacing `cd` itself) | Nushell | zoxide itself has no nushell `cd` integration — an upstream gap, not this repo's. | `z`/`zi` aliases only; `cd` is never overridden in nu. |
 | Same-session cached tool-init refresh (atuin/zoxide/mise/carapace/fzf) | Nushell | nu's `source` requires the target file to exist on disk *before the file that sources it is even parsed* — true even inside a runtime `if path exists` guard. A cache regenerated this session can only be `source`d starting the *next* shell start. | Chezmoi seeds an empty placeholder (`create_`/`empty_`) for each cache file so a cold `source` never fails outright; a stale-but-present cache is used for the rest of the current session and refreshes for the next one. |

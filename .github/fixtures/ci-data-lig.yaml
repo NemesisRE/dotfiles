@@ -1,0 +1,5 @@
+# CI-only fixture data. Pins shell.lig.enabled on, so the lig pre/post blocks stay covered when the default is false. Previously nothing rendered the
+# lig pre/post blocks in .zshrc/.bashrc or the carapace/ble.sh/fzf-tab gating. Not used outside CI.
+shell:
+  lig:
+    enabled: true
