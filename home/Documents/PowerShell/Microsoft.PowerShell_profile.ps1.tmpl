@@ -2,10 +2,16 @@
 # lig (opt-in, shell.lig.enabled and shell.lig.pwsh): restarts PowerShell inside lig's PTY, so this runs first.
 # NREDF_SHELL_LIG tells Profile.ps1 and PSReadLine.ps1 to skip Carapace and the Tab/Ctrl+Space handlers.
 $ENV:NREDF_SHELL_LIG = 'true'
+# The marker comments and the literal `lig init pwsh pre` text are what `lig doctor` looks for.
+# >>> lig pre >>>
 if (Get-Command lig -ErrorAction SilentlyContinue) {
-  $nredfLigShell = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell' }
-  Invoke-Expression (& lig init $nredfLigShell pre | Out-String)
+  if ($PSVersionTable.PSEdition -eq 'Core') {
+    Invoke-Expression (& lig init pwsh pre | Out-String)
+  } else {
+    Invoke-Expression (& lig init powershell pre | Out-String)
+  }
 }
+# <<< lig pre <<<
 {{- else }}
 $ENV:NREDF_SHELL_LIG = 'false'
 {{- end }}
