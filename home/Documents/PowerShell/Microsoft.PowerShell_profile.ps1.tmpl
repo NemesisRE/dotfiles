@@ -4,6 +4,19 @@
 $ENV:NREDF_SHELL_LIG = 'true'
 # The marker comments and the literal `lig init pwsh pre` text are what `lig doctor` looks for.
 # >>> lig pre >>>
+# aqua's bin directory is only added to PATH later in startup (Defaults.ps1), so look there too.
+if (-not (Get-Command lig -ErrorAction SilentlyContinue)) {
+  $nredfLigDirs = @()
+  if ($ENV:AQUA_ROOT_DIR) { $nredfLigDirs += Join-Path $ENV:AQUA_ROOT_DIR 'bin' }
+  if ($ENV:LOCALAPPDATA) { $nredfLigDirs += Join-Path $ENV:LOCALAPPDATA 'aquaproj-aqua\bin' }
+  $nredfLigDirs += Join-Path $HOME '.local/share/aquaproj-aqua/bin'
+  foreach ($nredfLigDir in $nredfLigDirs) {
+    if ((Test-Path (Join-Path $nredfLigDir 'lig.exe')) -or (Test-Path (Join-Path $nredfLigDir 'lig'))) {
+      $ENV:PATH = $nredfLigDir + [IO.Path]::PathSeparator + $ENV:PATH
+      break
+    }
+  }
+}
 if (Get-Command lig -ErrorAction SilentlyContinue) {
   if ($PSVersionTable.PSEdition -eq 'Core') {
     Invoke-Expression (& lig init pwsh pre | Out-String)
