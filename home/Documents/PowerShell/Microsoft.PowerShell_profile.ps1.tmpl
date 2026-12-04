@@ -1,3 +1,15 @@
+{{- if .shell.lig.enabled }}
+# lig (opt-in, shell.lig.enabled): restarts PowerShell inside lig's PTY, so this runs first.
+# NREDF_SHELL_LIG tells Profile.ps1 and PSReadLine.ps1 to skip Carapace and the Tab/Ctrl+Space handlers.
+$ENV:NREDF_SHELL_LIG = 'true'
+if (Get-Command lig -ErrorAction SilentlyContinue) {
+  $nredfLigShell = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell' }
+  Invoke-Expression (& lig init $nredfLigShell pre | Out-String)
+}
+{{- else }}
+$ENV:NREDF_SHELL_LIG = 'false'
+{{- end }}
+
 # Load NRE Dotfiles
 if ($global:_NREDF_LOADED -and -not $global:_NREDF_RELOAD) { return }
 $global:_NREDF_LOADED = $true
