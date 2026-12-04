@@ -1,5 +1,5 @@
-{{- if .shell.lig.enabled }}
-# lig (opt-in, shell.lig.enabled): restarts PowerShell inside lig's PTY, so this runs first.
+{{- if and .shell.lig.enabled .shell.lig.pwsh }}
+# lig (opt-in, shell.lig.enabled and shell.lig.pwsh): restarts PowerShell inside lig's PTY, so this runs first.
 # NREDF_SHELL_LIG tells Profile.ps1 and PSReadLine.ps1 to skip Carapace and the Tab/Ctrl+Space handlers.
 $ENV:NREDF_SHELL_LIG = 'true'
 if (Get-Command lig -ErrorAction SilentlyContinue) {

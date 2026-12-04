@@ -4,3 +4,4 @@
 shell:
   lig:
     enabled: true
+    pwsh: true
