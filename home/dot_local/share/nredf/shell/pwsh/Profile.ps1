@@ -151,7 +151,7 @@ if (Get-Command zoxide -ErrorAction SilentlyContinue) {
 }
 
 # Carapace multi-shell multi-command completion integration (cross-platform, cached for fast startup)
-if (Get-Command carapace -ErrorAction SilentlyContinue) {
+if (($ENV:NREDF_SHELL_LIG -ne 'true') -and (Get-Command carapace -ErrorAction SilentlyContinue)) {
   $carapaceInitFile = Join-Path $ENV:NREDF_INITCACHE 'carapace.pwsh.ps1'
   $carapaceSnippet = if (Test-Path function:\NREDF_RefreshCachedShellSnippet) {
     NREDF_RefreshCachedShellSnippet -CacheKey 'carapace_init_pwsh' -CacheFile $carapaceInitFile -Generator {
