@@ -355,7 +355,26 @@ function NREDF_BwDoUnlock {
     $session = & bw login --raw
   } else {
     Write-Host 'Bitwarden: vault locked — running bw unlock' -ForegroundColor Yellow
-    $session = & bw unlock --raw
+    # Capture stderr (the interactive prompt is drawn on the console, not stderr)
+    # so we can detect the recoverable "MasterPasswordUnlock data" CLI error.
+    $errFile = [System.IO.Path]::GetTempFileName()
+    try {
+      $session = & bw unlock --raw 2>$errFile
+      $unlockExit = $LASTEXITCODE
+      $unlockErr = Get-Content $errFile -Raw -ErrorAction SilentlyContinue
+    } finally {
+      Remove-Item $errFile -Force -ErrorAction SilentlyContinue
+    }
+
+    if ($unlockExit -ne 0 -and $unlockErr -match 'Master password unlock data') {
+      # Local vault state lacks the master-password unlock data (older/incomplete
+      # login state). A fresh login repopulates it.
+      Write-Host 'Bitwarden: local vault state is incomplete — re-logging in' -ForegroundColor Yellow
+      $null = & bw logout 2>$null
+      $session = & bw login --raw
+    } elseif ($unlockErr) {
+      Write-Host $unlockErr.TrimEnd() -ForegroundColor Red
+    }
   }
 
   if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrEmpty($session)) {

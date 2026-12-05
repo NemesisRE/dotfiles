@@ -255,7 +255,7 @@ packages:
       - k8s
 
   # ── Optional ────────────────────────────────────────────────────────────────
-  - name: bitwarden/clients@cli-v2026.8.0 # renovate: depName=bitwarden/clients
+  - name: bitwarden/clients@cli-v2026.11.1 # renovate: depName=bitwarden/clients
     tags:
       - optional
   - name: hashicorp/terraform@v1.17.2 # renovate: depName=hashicorp/terraform
