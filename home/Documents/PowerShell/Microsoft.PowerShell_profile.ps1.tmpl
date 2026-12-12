@@ -1,0 +1,46 @@
+{{- if and .shell.lig.enabled .shell.lig.pwsh }}
+# lig (opt-in, shell.lig.enabled and shell.lig.pwsh): restarts PowerShell inside lig's PTY, so this runs first.
+# NREDF_SHELL_LIG tells Profile.ps1 and PSReadLine.ps1 to skip Carapace and the Tab/Ctrl+Space handlers.
+$ENV:NREDF_SHELL_LIG = 'true'
+# The marker comments and the literal `lig init pwsh pre` text are what `lig doctor` looks for.
+# >>> lig pre >>>
+# aqua's bin directory is only added to PATH later in startup (Defaults.ps1), so look there too.
+if (-not (Get-Command lig -ErrorAction SilentlyContinue)) {
+  $nredfLigDirs = @()
+  if ($ENV:AQUA_ROOT_DIR) { $nredfLigDirs += Join-Path $ENV:AQUA_ROOT_DIR 'bin' }
+  if ($ENV:LOCALAPPDATA) { $nredfLigDirs += Join-Path $ENV:LOCALAPPDATA 'aquaproj-aqua\bin' }
+  $nredfLigDirs += Join-Path $HOME '.local/share/aquaproj-aqua/bin'
+  foreach ($nredfLigDir in $nredfLigDirs) {
+    if ((Test-Path (Join-Path $nredfLigDir 'lig.exe')) -or (Test-Path (Join-Path $nredfLigDir 'lig'))) {
+      $ENV:PATH = $nredfLigDir + [IO.Path]::PathSeparator + $ENV:PATH
+      break
+    }
+  }
+}
+if (Get-Command lig -ErrorAction SilentlyContinue) {
+  if ($PSVersionTable.PSEdition -eq 'Core') {
+    Invoke-Expression (& lig init pwsh pre | Out-String)
+  } else {
+    Invoke-Expression (& lig init powershell pre | Out-String)
+  }
+}
+# <<< lig pre <<<
+{{- else }}
+$ENV:NREDF_SHELL_LIG = 'false'
+{{- end }}
+
+# Load NRE Dotfiles
+if ($global:_NREDF_LOADED -and -not $global:_NREDF_RELOAD) { return }
+$global:_NREDF_LOADED = $true
+
+$ENV:NREDF_PATH = Join-Path $HOME '.local/share/nredf/shell/pwsh'
+if (Test-Path (Join-Path $ENV:NREDF_PATH 'Profile.ps1')) {
+  . (Join-Path $ENV:NREDF_PATH 'Profile.ps1')
+}
+
+# PowerToys CommandNotFound module (Windows only)
+if ($IsWindows) {
+  if (Get-Module -ListAvailable -Name Microsoft.WinGet.CommandNotFound) {
+    Import-Module -Name Microsoft.WinGet.CommandNotFound -ErrorAction SilentlyContinue
+  }
+}
