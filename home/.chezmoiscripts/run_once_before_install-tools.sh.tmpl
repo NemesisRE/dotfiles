@@ -41,7 +41,7 @@ if ! command -v aqua >/dev/null 2>&1; then
   echo "==> Installing aqua via upstream installer"
   # Official installer: https://github.com/aquaproj/aqua-installer
   AQUA_INSTALLER_VERSION="v4.2.1" # renovate: datasource=github-tags depName=aquaproj/aqua-installer
-  AQUA_INSTALLER_SHA256="644692ba00e9bb45906aa39370fb1f2b972046ba6801b2ae348b7380c40e6a4b"
+  AQUA_INSTALLER_SHA256="1f7d1aa992a4119ab3f36a06a9f04e128d8fd89569d8e98e5598971b4934df7c"
   install_aqua() (
     tmp="$(mktemp -d)" || exit 1
     trap 'rm -rf "${tmp}"' EXIT
