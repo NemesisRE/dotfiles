@@ -1,6 +1,8 @@
 {{ if ne .chezmoi.os "windows" -}}
 #!/usr/bin/env bash
-# chezmoi run_onchange_after hook — rebuilds bat's theme cache when a theme changes.
+# chezmoi run_onchange_after hook — rebuilds bat's theme cache when a theme or the pinned bat version changes
+# (a bat upgrade invalidates the cache: "binary caches ... not compatible").
+# bat pin: {{ regexFind "sharkdp/bat@v[0-9.]+" (include "dot_config/aquaproj-aqua/aqua.yaml") }}
 # OneDarkPro.tmTheme hash: {{ include "dot_config/bat/themes/OneDarkPro.tmTheme" | sha256sum }}
 # bat present at render time: {{ includeTemplate "hook-tool-present.tmpl" (dict "tool" "bat" "chezmoi" .chezmoi) }}
 # (re-runs this hook once bat appears; see .chezmoitemplates/hook-tool-present.tmpl)
