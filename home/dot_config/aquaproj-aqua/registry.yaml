@@ -40,3 +40,26 @@ packages:
     overrides:
       - goos: windows
         format: zip
+
+  - type: github_release
+    repo_owner: KevenGoncalves
+    repo_name: lig
+    description: IDE-style autocomplete popup for the terminal (zsh, bash, fish, nushell, PowerShell)
+    # Archives are named lig-<version>-<rust target>.tar.gz (.zip on Windows) and hold one top-level
+    # directory of the same name. Linux uses the static musl build, which needs no particular glibc.
+    # The Windows zip ships conpty.dll and OpenConsole.exe next to lig.exe; aqua runs lig.exe from its
+    # install directory, so they stay together.
+    asset: 'lig-{{trimV .Version}}-{{.Arch}}-{{.OS}}.{{.Format}}'
+    format: tar.gz
+    format_overrides:
+      - goos: windows
+        format: zip
+    replacements:
+      amd64: x86_64
+      arm64: aarch64
+      darwin: apple-darwin
+      linux: unknown-linux-musl
+      windows: pc-windows-msvc
+    files:
+      - name: lig
+        src: 'lig-{{trimV .Version}}-{{.Arch}}-{{.OS}}/lig'

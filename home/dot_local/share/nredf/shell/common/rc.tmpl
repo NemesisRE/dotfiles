@@ -244,6 +244,7 @@ if command -v zoxide &>/dev/null; then
 fi
 _nredf_step "zoxide init"
 
+{{- if not .shell.lig.enabled }}
 # Carapace completions — multi-shell multi-command completion generator (cache snippet for 24h)
 if command -v carapace &>/dev/null; then
   _nredf_carapace_shell="${NREDF_SHELL_NAME}"
@@ -257,6 +258,7 @@ if command -v carapace &>/dev/null; then
   unset _nredf_carapace_shell
 fi
 _nredf_step "carapace completions"
+{{- end }}
 
 _nredf_remote_multiplexer
 _nredf_step "_nredf_remote_multiplexer"
