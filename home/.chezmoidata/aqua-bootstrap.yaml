@@ -10,7 +10,7 @@
 # hashes (and bootstrap.ps1's copy) on the PR branch and re-runs CI. By hand: change
 # `version` and run `.github/scripts/pins.py update`.
 aquaBootstrap:
-  version: "v2.66.1" # renovate: depName=aquaproj/aqua
+  version: "v2.66.2" # renovate: depName=aquaproj/aqua
   windows:
-    amd64: "01cc31aac9245f9b90000fc82332497162a2182515a4c616a67d5def594ca8e0"
-    arm64: "94bdbe1d095c1cd8414e7c7e5d1233856bee9cfa1858b6023769bc2adfe4d6a1"
+    amd64: "21a78b07f423b7e2094e7ff10737c4f8702c6dfcbd5f8876127635502fd1b270"
+    arm64: "89040157af6e97bc8586ce435c654f0ab1e0c5e31f3fee1fd205c82b7c4aff76"
