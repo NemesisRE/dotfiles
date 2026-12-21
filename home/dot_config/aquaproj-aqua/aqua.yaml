@@ -23,7 +23,7 @@ packages:
   - name: fish-shell/fish-shell@4.9.3 # renovate: depName=fish-shell/fish-shell
     tags:
       - default
-  - name: nushell/nushell@0.117.0 # renovate: depName=nushell/nushell
+  - name: nushell/nushell@0.118.0 # renovate: depName=nushell/nushell
     tags:
       - default
       # Lets the render-lint CI job install just this one package (aqua has
@@ -100,7 +100,7 @@ packages:
     tags:
       - default
       - required
-  - name: fastfetch-cli/fastfetch@2.73.0 # renovate: depName=fastfetch-cli/fastfetch
+  - name: fastfetch-cli/fastfetch@2.73.1 # renovate: depName=fastfetch-cli/fastfetch
     tags:
       - default
   - name: chmln/sd@v1.1.0 # renovate: depName=chmln/sd
@@ -163,7 +163,7 @@ packages:
     registry: local
     tags:
       - default
-  - name: heymaikol/network-doctor@v2.5.2 # renovate: depName=heymaikol/network-doctor
+  - name: heymaikol/network-doctor@v2.6.0 # renovate: depName=heymaikol/network-doctor
     registry: local
     command_aliases:
       - command: network-doctor
@@ -173,7 +173,7 @@ packages:
   - name: sharkdp/hyperfine@v2.0.0 # renovate: depName=sharkdp/hyperfine
     tags:
       - default
-  - name: jdx/mise@v2026.12.12 # renovate: depName=jdx/mise
+  - name: jdx/mise@v2026.12.14 # renovate: depName=jdx/mise
     tags:
       - default
       - required
