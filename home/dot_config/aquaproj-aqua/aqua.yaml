@@ -20,7 +20,7 @@ packages:
     tags:
       - default
       - required
-  - name: fish-shell/fish-shell@4.9.3 # renovate: depName=fish-shell/fish-shell
+  - name: fish-shell/fish-shell@4.10.0 # renovate: depName=fish-shell/fish-shell
     tags:
       - default
   - name: nushell/nushell@0.118.0 # renovate: depName=nushell/nushell
@@ -119,10 +119,10 @@ packages:
   - name: github/copilot-cli@v1.0.129 # renovate: depName=github/copilot-cli
     tags:
       - default
-  - name: anthropics/claude-code@v2.1.353 # renovate: depName=anthropics/claude-code
+  - name: anthropics/claude-code@v2.1.356 # renovate: depName=anthropics/claude-code
     tags:
       - default
-  - name: google-antigravity/antigravity-cli@1.6.1 # renovate: depName=google-antigravity/antigravity-cli
+  - name: google-antigravity/antigravity-cli@1.6.2 # renovate: depName=google-antigravity/antigravity-cli
     tags:
       - default
   - name: jqlang/jq@jq-1.8.1 # renovate: depName=jqlang/jq
@@ -152,7 +152,7 @@ packages:
   - name: tstack/lnav@v0.14.1 # renovate: depName=tstack/lnav
     tags:
       - default
-  - name: JanDeDobbeleer/oh-my-posh@v33.4.2 # renovate: depName=JanDeDobbeleer/oh-my-posh
+  - name: JanDeDobbeleer/oh-my-posh@v33.4.4 # renovate: depName=JanDeDobbeleer/oh-my-posh
     tags:
       - default
       - required
@@ -173,7 +173,7 @@ packages:
   - name: sharkdp/hyperfine@v2.0.0 # renovate: depName=sharkdp/hyperfine
     tags:
       - default
-  - name: jdx/mise@v2026.12.14 # renovate: depName=jdx/mise
+  - name: jdx/mise@v2026.12.15 # renovate: depName=jdx/mise
     tags:
       - default
       - required
@@ -264,6 +264,6 @@ packages:
   - name: hashicorp/packer@v1.16.3 # renovate: depName=hashicorp/packer
     tags:
       - optional
-  - name: hashicorp/vault@v2.2.2 # renovate: depName=hashicorp/vault
+  - name: hashicorp/vault@v2.2.3 # renovate: depName=hashicorp/vault
     tags:
       - optional
