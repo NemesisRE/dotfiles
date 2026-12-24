@@ -173,7 +173,7 @@ packages:
   - name: sharkdp/hyperfine@v2.0.0 # renovate: depName=sharkdp/hyperfine
     tags:
       - default
-  - name: jdx/mise@v2026.12.15 # renovate: depName=jdx/mise
+  - name: jdx/mise@v2026.12.16 # renovate: depName=jdx/mise
     tags:
       - default
       - required
