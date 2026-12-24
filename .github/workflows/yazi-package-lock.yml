@@ -54,9 +54,17 @@ jobs:
       - name: Refresh Yazi package lock
         run: bash .github/scripts/refresh-yazi-package-lock.sh
 
-      # Never pushes to main: the lock pulls in plugin repos at HEAD, so a human
-      # reviews the rev/hash diff first. See the script for the details.
-      - name: Propose the refreshed lock for review
+      # The refreshed lock must install cleanly (hashes match, every package has
+      # its entry file) before anything is proposed. A failure here stops the run,
+      # so nothing is pushed or merged.
+      - name: Verify the refreshed lock installs
+        run: bash .github/scripts/verify-yazi-package-lock.sh
+
+      # Never pushes to main: the change goes through a PR on a review branch. It
+      # is squash-merged automatically only because the verify step above passed.
+      # See the script for the details.
+      - name: Propose the refreshed lock and merge it when verified
         env:
           GH_TOKEN: ${{ github.token }}
+          YAZI_LOCK_AUTOMERGE: "1"
         run: bash .github/scripts/propose-yazi-lock.sh
