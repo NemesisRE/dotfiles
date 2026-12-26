@@ -140,7 +140,7 @@ packages:
   - name: tree-sitter/tree-sitter@v0.27.3 # renovate: depName=tree-sitter/tree-sitter
     tags:
       - default
-  - name: ClementTsang/bottom@0.16.0 # renovate: depName=ClementTsang/bottom
+  - name: ClementTsang/bottom@0.16.1 # renovate: depName=ClementTsang/bottom
     tags:
       - default
   - name: jesseduffield/lazydocker@v0.25.2 # renovate: depName=jesseduffield/lazydocker
@@ -152,7 +152,7 @@ packages:
   - name: tstack/lnav@v0.14.1 # renovate: depName=tstack/lnav
     tags:
       - default
-  - name: JanDeDobbeleer/oh-my-posh@v33.4.4 # renovate: depName=JanDeDobbeleer/oh-my-posh
+  - name: JanDeDobbeleer/oh-my-posh@v33.5.1 # renovate: depName=JanDeDobbeleer/oh-my-posh
     tags:
       - default
       - required
