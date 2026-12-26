@@ -1,0 +1,7 @@
+# CI-only fixture data. Pins shell.lig.enabled on, so the lig blocks (.zshrc, .bashrc, the
+# PowerShell profile stub) and the Carapace, ble.sh and fzf-tab gating stay covered once the
+# default is false. Not used outside CI.
+shell:
+  lig:
+    enabled: true
+    pwsh: true

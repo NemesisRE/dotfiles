@@ -2,5 +2,12 @@
 shell:
   multiplexer: true
   wsl_multiplexer: false
+  # Experimental, opt-in (zsh, bash and PowerShell): lig (github.com/KevenGoncalves/lig)
+  # draws an IDE-style completion popup and replaces Carapace, fzf-tab, ble.sh and PowerShell's Tab menu.
+  # Atuin keeps Ctrl+R (lig's own history is switched off). The binary comes from
+  # aqua (local registry, see aqua.yaml). See docs/shells.md.
+  lig:
+    pwsh: false # PowerShell only: very slow in Windows Terminal on the first test, so off for now
+    enabled: true # TEST BRANCH: on by default so it can be tried; set back to false before merging to main
   ssh:
     agent: "default" # options: default, bitwarden, pipe, gpg, 1password (or onepassword), system
