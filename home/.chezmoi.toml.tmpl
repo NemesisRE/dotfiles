@@ -196,6 +196,14 @@ sourceDir = {{ .chezmoi.workingTree | quote }}
 
 [data.shell.ssh]
     agent = {{ $sshAgent | quote }}
+{{- /* Opt-in set by hand (never prompted): carry it over so `chezmoi init` does not drop it. */ -}}
+{{- if hasKey $shell "lig" }}
+
+[data.shell.lig]
+{{-   range $key, $value := index $shell "lig" }}
+    {{ $key }} = {{ $value | toJson }}
+{{-   end }}
+{{- end }}
 
 [data.kitty]
     quake_key = {{ $kittyQuakeKey | quote }}
