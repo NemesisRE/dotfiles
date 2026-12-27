@@ -3,6 +3,22 @@
 
 # If not running interactively, don't do anything
 [ -z "${PS1}" ] && return
+{{- if .shell.lig.enabled }}
+
+# lig (opt-in, shell.lig.enabled): the shell restarts inside lig's PTY, so this has to be
+# the first thing that runs after the interactive guard. See docs/shells.md.
+# >>> lig pre >>>
+# aqua's bin directory is only added to PATH later in startup, so look there too.
+if ! command -v lig >/dev/null 2>&1; then
+  _nredf_lig_bin="${AQUA_ROOT_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/aquaproj-aqua}/bin"
+  [ -x "${_nredf_lig_bin}/lig" ] && export PATH="${_nredf_lig_bin}:${PATH}"
+  unset _nredf_lig_bin
+fi
+if command -v lig >/dev/null 2>&1; then
+  eval "$(lig init zsh pre)"
+fi
+# <<< lig pre <<<
+{{- end }}
 
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
 export XDG_DATA_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}"
@@ -92,3 +108,12 @@ fi
 if [[ "${NREDF_SHELDON_LAZY_LOAD}" != "1" ]] || ! command -v sheldon >/dev/null 2>&1 || [[ ! -f "${XDG_CONFIG_HOME}/sheldon/plugins.toml" ]]; then
   _nredf_profile_finish
 fi
+{{- if .shell.lig.enabled }}
+
+# lig (opt-in, shell.lig.enabled): connects the shell to the popup, so it goes last.
+# >>> lig post >>>
+if command -v lig >/dev/null 2>&1; then
+  eval "$(lig init zsh post)"
+fi
+# <<< lig post <<<
+{{- end }}

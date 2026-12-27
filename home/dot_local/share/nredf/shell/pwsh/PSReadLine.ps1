@@ -1,6 +1,10 @@
 # Set Keyhandlers
-Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
-Set-PSReadLineKeyHandler -Key 'Shift+Tab' -Function TabCompletePrevious
+# With lig (shell.lig.enabled, see the profile stub) the popup owns Tab/Shift+Tab and Ctrl+Space.
+$nredfLigActive = $ENV:NREDF_SHELL_LIG -eq 'true'
+if (-not $nredfLigActive) {
+  Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
+  Set-PSReadLineKeyHandler -Key 'Shift+Tab' -Function TabCompletePrevious
+}
 
 # Native fzf integrations (cross-platform, zero PowerShell module overhead)
 if (Get-Command fzf -ErrorAction SilentlyContinue) {
@@ -173,6 +177,11 @@ if (Get-Command fzf -ErrorAction SilentlyContinue) {
     Set-PSReadLineKeyHandler -Chord 'ç' -BriefDescription 'FzfChangeDirectoryMac' -ScriptBlock $altCScript -ErrorAction SilentlyContinue
     Set-PSReadLineKeyHandler -Chord '©' -BriefDescription 'FzfChangeDirectoryMac' -ScriptBlock $altCScript -ErrorAction SilentlyContinue
   }
+}
+
+if ($nredfLigActive) {
+  # Drop the fzf Ctrl+Space widget again: lig uses that chord to open and close its popup.
+  try { Remove-PSReadLineKeyHandler -Chord 'Ctrl+Spacebar' -ErrorAction SilentlyContinue } catch {}
 }
 
 Set-PSReadLineKeyHandler -Key Ctrl+d -Function ViExit

@@ -1,0 +1,8 @@
+{{- if .shell.lig.enabled -}}
+# Managed by chezmoi (created once, then yours) — only deployed when shell.lig.enabled is true.
+# `lig config` prints every option with its default.
+
+[behavior]
+# Atuin owns Ctrl+R; lig only draws the completion popup.
+history = false
+{{- end }}
