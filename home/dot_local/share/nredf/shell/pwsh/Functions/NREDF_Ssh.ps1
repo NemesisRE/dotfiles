@@ -150,10 +150,16 @@ function NREDF_SshpassTotp {
     return
   }
 
+  # See the bash version: `ssc ssh` remembers when a host was last connected.
+  $sshCommand, $sshPrefix = 'ssh', @()
+  if (Get-Command ssc -CommandType Application -ErrorAction SilentlyContinue) {
+    $sshCommand, $sshPrefix = 'ssc', @('ssh')
+  }
+
   $parsed = NREDF_SshDestination -Arguments $Arguments
   # No destination (e.g. `nredf_ssh -V`): nothing to look up.
   if (-not $parsed) {
-    & ssh @Arguments
+    & $sshCommand @sshPrefix @Arguments
     return
   }
 
@@ -162,7 +168,7 @@ function NREDF_SshpassTotp {
 
   $hostCfg = (& ssh @gOpts -G $parsed.Destination 2>$null | Out-String)
   if ($LASTEXITCODE -ne 0) {
-    & ssh @Arguments
+    & $sshCommand @sshPrefix @Arguments
     return
   }
 
@@ -196,7 +202,7 @@ function NREDF_SshpassTotp {
   }
 
   if (-not $totpItemId) {
-    & ssh @Arguments
+    & $sshCommand @sshPrefix @Arguments
     return
   }
 
@@ -219,7 +225,7 @@ function NREDF_SshpassTotp {
   }
 
   if (-not $itemTotp) {
-    & ssh @Arguments
+    & $sshCommand @sshPrefix @Arguments
     return
   }
 
@@ -227,7 +233,7 @@ function NREDF_SshpassTotp {
   # stderr note instead of failing outright (TOTP just won't be auto-filled).
   if (-not (Get-Command sshpass -ErrorAction SilentlyContinue)) {
     Write-Warning 'sshpass is not installed (no build for this platform?); falling back to plain ssh — TOTP will not be auto-filled.'
-    & ssh @Arguments
+    & $sshCommand @sshPrefix @Arguments
     return
   }
 
@@ -242,7 +248,7 @@ function NREDF_SshpassTotp {
     $env:SSH_ASKPASS = ''
     $env:SSH_ASKPASS_REQUIRE = ''
     $env:DISPLAY = ''
-    & sshpass -p $itemTotp ssh @Arguments
+    & sshpass -p $itemTotp $sshCommand @sshPrefix @Arguments
   } finally {
     $env:SSH_ASKPASS = $savedAskpass
     $env:SSH_ASKPASS_REQUIRE = $savedAskpassRequire
