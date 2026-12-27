@@ -147,10 +147,10 @@ if ($env:PATH -notlike "*$aquaBin*") {
 # Pinned release + SHA-256, for winget and the zip fallback alike. This file is fetched
 # raw before chezmoi exists, so it cannot read home/.chezmoidata/aqua-bootstrap.yaml;
 # these literals must match it (`.github/scripts/pins.py verify` enforces that).
-$aquaVersion = "v2.66.1"
+$aquaVersion = "v2.66.7"
 $aquaSha256 = @{
-    amd64 = "01cc31aac9245f9b90000fc82332497162a2182515a4c616a67d5def594ca8e0"
-    arm64 = "94bdbe1d095c1cd8414e7c7e5d1233856bee9cfa1858b6023769bc2adfe4d6a1"
+    amd64 = "fa6ed3646448dba1444757d64e6a9a002e587d20baacf896b8a06b6d66030a9d"
+    arm64 = "9c73b12ea6c102a6bb09844a670a55b769dbd984d57ceba52ad5a42d215ac107"
 }
 if (-not (Get-Command aqua -ErrorAction SilentlyContinue)) {
     Write-Step "Installing aqua $aquaVersion"

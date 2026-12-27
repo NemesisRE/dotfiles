@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Propose a refreshed Yazi package lock for review instead of pushing it to main.
+# Propose a refreshed Yazi package lock via a PR instead of pushing it to main;
+# merged automatically when the calling workflow has verified it.
 #
 # `ya pkg upgrade --discard` (see refresh-yazi-package-lock.sh) takes each plugin
 # repository at HEAD, so the lock file changes with unreviewed upstream code. This
@@ -32,20 +33,31 @@ git commit -m "${title}"
 git push --force origin "HEAD:refs/heads/${branch}"
 echo "Pushed ${branch}."
 
+# Squash-merge once the workflow has verified the lock (YAZI_LOCK_AUTOMERGE=1 is
+# only set after verify-yazi-package-lock.sh succeeded). Never fails the run: the
+# PR simply stays open for a human when the merge is refused.
+automerge() {
+  [[ "${YAZI_LOCK_AUTOMERGE:-}" == "1" ]] || return 0
+  gh pr merge "${branch}" --squash --delete-branch ||
+    echo "::warning title=Yazi lock PR not merged::Verification passed but the merge was refused; merge it manually."
+}
+
 # An open PR for this branch already tracks the branch head; nothing more to do.
 open="$(gh pr list --head "${branch}" --state open --json number --jq 'length')"
 if [[ "${open}" != "0" ]]; then
   echo "A pull request for ${branch} is already open; it now includes the new commit."
+  automerge
   exit 0
 fi
 
 body="Automated refresh of the pinned Yazi plugin revisions and hashes in \`${file}\`.
 
-\`ya pkg upgrade --discard\` takes each plugin repository at its current HEAD, so this pulls in upstream code that has not been reviewed. Please read the rev/hash diff before merging.
+\`ya pkg upgrade --discard\` takes each plugin repository at its current HEAD, so this pulls in upstream code that has not been reviewed.
 
-CI does not run on this pull request (it is opened with the default \`GITHUB_TOKEN\`, and \`ci.yml\` ignores this file)."
+Before this PR was opened the workflow ran \`ya pkg install\` against the new lock (hashes must match) and checked that every package has its entry file. It is squash-merged automatically only if that passed."
 
 if gh pr create --base main --head "${branch}" --title "${title}" --body "${body}"; then
+  automerge
   exit 0
 fi
 

@@ -25,9 +25,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Install aqua
-        uses: aquaproj/aqua-installer@b8be739961814ee66b9e0d505f4d5de0d2eff047 # v4.1.2
+        uses: aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1 # v4.2.1
         with:
-          aqua_version: v2.66.1
+          aqua_version: v2.66.7
 
       # `ya` comes from aqua at the version and registry ref already pinned in
       # aqua.yaml -- the same way it reaches real machines -- instead of curl-ing a
@@ -54,9 +54,17 @@ jobs:
       - name: Refresh Yazi package lock
         run: bash .github/scripts/refresh-yazi-package-lock.sh
 
-      # Never pushes to main: the lock pulls in plugin repos at HEAD, so a human
-      # reviews the rev/hash diff first. See the script for the details.
-      - name: Propose the refreshed lock for review
+      # The refreshed lock must install cleanly (hashes match, every package has
+      # its entry file) before anything is proposed. A failure here stops the run,
+      # so nothing is pushed or merged.
+      - name: Verify the refreshed lock installs
+        run: bash .github/scripts/verify-yazi-package-lock.sh
+
+      # Never pushes to main: the change goes through a PR on a review branch. It
+      # is squash-merged automatically only because the verify step above passed.
+      # See the script for the details.
+      - name: Propose the refreshed lock and merge it when verified
         env:
           GH_TOKEN: ${{ github.token }}
+          YAZI_LOCK_AUTOMERGE: "1"
         run: bash .github/scripts/propose-yazi-lock.sh

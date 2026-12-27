@@ -11,5 +11,5 @@
 # hash and re-runs CI. `pins.py verify` (the `pins` CI job) fails while the two
 # versions disagree or the hash does not match.
 fzf:
-  version: "v0.75.0"
-  sha256: "165f6e0c1b9ba082346233681e3f1d1374e37f9fd3c1d7b6dfe09659ab893faa"
+  version: "v0.76.0"
+  sha256: "9e2d0314b6c580c56a64c23cafa652a61df43ca6682b8dcdc8f03187f452a811"

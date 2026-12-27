@@ -52,7 +52,9 @@ Host *
 {{- end }}
 
   # Security Defaults
-  ForwardAgent no
+  # ForwardAgent is left out on purpose: "no" is already ssh's default. Set here,
+  # it would beat a "ForwardAgent yes" from a pattern for hosts that are called by
+  # their short name, because "Match final" only fills in what is not set yet.
   ForwardX11 no
   StrictHostKeyChecking ask
   VerifyHostKeyDNS ask

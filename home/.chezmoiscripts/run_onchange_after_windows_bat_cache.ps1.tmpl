@@ -1,5 +1,6 @@
 {{- if eq .chezmoi.os "windows" -}}
 # chezmoi run_onchange_after Windows hook — rebuilds bat's theme cache.
+# bat pin (a bat upgrade invalidates the cache): {{ regexFind "sharkdp/bat@v[0-9.]+" (include "dot_config/aquaproj-aqua/aqua.yaml") }}
 # OneDarkPro.tmTheme hash: {{ include "dot_config/bat/themes/OneDarkPro.tmTheme" | sha256sum }}
 
 $ErrorActionPreference = 'Continue'
