@@ -152,7 +152,7 @@ packages:
   - name: tstack/lnav@v0.14.1 # renovate: depName=tstack/lnav
     tags:
       - default
-  - name: JanDeDobbeleer/oh-my-posh@v33.5.1 # renovate: depName=JanDeDobbeleer/oh-my-posh
+  - name: JanDeDobbeleer/oh-my-posh@v33.6.1 # renovate: depName=JanDeDobbeleer/oh-my-posh
     tags:
       - default
       - required
@@ -173,7 +173,7 @@ packages:
   - name: sharkdp/hyperfine@v2.0.0 # renovate: depName=sharkdp/hyperfine
     tags:
       - default
-  - name: jdx/mise@v2026.12.18 # renovate: depName=jdx/mise
+  - name: jdx/mise@v2026.12.19 # renovate: depName=jdx/mise
     tags:
       - default
       - required
