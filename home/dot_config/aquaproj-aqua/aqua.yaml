@@ -54,7 +54,7 @@ packages:
     tags:
       - default
       - required
-  - name: KevenGoncalves/lig@v1.4.6 # renovate: depName=KevenGoncalves/lig
+  - name: KevenGoncalves/lig@v1.4.12 # renovate: depName=KevenGoncalves/lig
     registry: local
     tags:
       - default
