@@ -107,7 +107,7 @@ What changes when it is on:
 - PowerShell (only while `shell.lig.pwsh` is `true`; `false` by default because it was far too slow in Windows Terminal): the profile stub (`Microsoft.PowerShell_profile.ps1`, now a template) runs `lig init pwsh pre` (`powershell` on 5.1) first and sets `NREDF_SHELL_LIG=true`; that variable makes `Profile.ps1` skip Carapace and `PSReadLine.ps1` skip the Tab/Shift+Tab handlers and the Ctrl+Space fzf widget.
 - Carapace init, the fzf-tab plugin (zsh), ble.sh and the bash Ctrl+Space widget are not loaded.
 - `~/.config/lig/config.toml` is created once with `history = false`, so Atuin keeps <kbd>Ctrl</kbd>+<kbd>r</kbd>.
-- The custom Carapace specs in `home/dot_config/carapace/specs/` are ignored (lig reads Fig-format specs from `~/.config/lig/specs/`); `fish` and `nu` still use them.
+- The custom Carapace specs in `home/dot_config/carapace/specs/` are ignored (lig reads Fig-format specs from `~/.config/lig/specs/`); `fish` and `nu` still use them. The exception is `ssc`: `chezmoi apply` also writes `~/.config/lig/specs/ssc.toml`, from the installed `ssc completion lig`.
 
 On Windows, lig's config file location may differ from `~/.config/lig/`; run `lig config` to check that `history = false` applies (otherwise lig's Ctrl+R competes with Atuin). Skip it for one shell with `LIG_DISABLE=1 zsh`. To go back, set the toggle to `false` and apply.
 

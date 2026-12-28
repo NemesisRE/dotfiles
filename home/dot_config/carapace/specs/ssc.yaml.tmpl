@@ -1,19 +1,6 @@
-{{- /*
-  ssc, the SSH Session Console (https://github.com/NemesisRE/ssc), prints its own
-  carapace spec, so every `chezmoi apply` takes it from the installed ssc instead
-  of keeping a copy here that goes stale.
-
-  `ssh` is an alias for `ssc ssh` (home/.chezmoidata/aliases.yaml), and zsh
-  completes an alias through its target: without a spec, `ssh <Tab>` would offer
-  no hosts. The fallback keeps that working where ssc is missing or too old to
-  know `ssc completion`. `exec` only reports failure, `output` would abort the
-  whole apply.
-
-  ~/.local/bin is searched too, because chezmoi may run with a PATH that lacks it.
-*/ -}}
-{{- $ssc := lookPath "ssc" | default (findExecutable "ssc" (list (joinPath .chezmoi.homeDir ".local" "bin"))) -}}
-{{- if and $ssc (exec $ssc "completion" "carapace") -}}
-{{ output $ssc "completion" "carapace" | trim }}
+{{- /* Printed by the installed ssc on every apply; see .chezmoitemplates/ssc-completion.tmpl. */ -}}
+{{- with includeTemplate "ssc-completion.tmpl" (dict "target" "carapace" "chezmoi" .chezmoi) -}}
+{{ . }}
 {{ else -}}
 # yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 # Fallback: `chezmoi apply` found no ssc that knows `ssc completion`.
