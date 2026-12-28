@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# ssc, the SSH Session Console (https://github.com/NemesisRE/ssc). `ssh` is an
+# alias for `ssc ssh` (home/.chezmoidata/aliases.yaml), and zsh completes an
+# alias through its target: without this, `ssh <Tab>` would offer no hosts.
+name: ssc
+description: SSH Session Console
+flags:
+  -F=: Use another SSH config
+completion:
+  flag:
+    F: ["$files"]
+commands:
+  - name: check
+    description: Look for problems in the SSH config
+  - name: list
+    description: Print all hosts
+  - name: version
+    description: Print the version
+  - name: ssh
+    description: ssh, but ssc remembers the connection
+    parsing: disabled
+    completion:
+      positionalany: ["$carapace.bridge.CarapaceBin([ssh])"]

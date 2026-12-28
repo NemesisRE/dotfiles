@@ -76,6 +76,13 @@ nredf_aliases:
       aliases:
         - names: ["df"]
           command: "duf"
+    # ssc (SSH Session Console) starts the real ssh with the same arguments
+    # and remembers when a host was last connected. Only what is typed at a
+    # prompt goes through it: scripts, git, scp and rsync still run ssh itself.
+    - requires: "ssc"
+      aliases:
+        - names: ["ssh"]
+          command: "ssc ssh"
     # No `help` alias here at all (not even for bash/fish/PowerShell, unlike
     # du/df above): unlike `du` (an external command everywhere but nu),
     # `help` is a real, actively-used builtin/function in bash, fish *and*

@@ -83,7 +83,7 @@ All five shells share a unified experience designed around modern developer ergo
 
 ### 6. Custom Completions (Carapace)
 
-- **Specs**: [`home/dot_config/carapace/specs/`](../home/dot_config/carapace/specs/) holds one YAML spec per command carapace-bin doesn't know: the NREDF functions (`reload`, `yy`, `nredf_ssh`, `nredf_aqua_token_setup`, `nredf-daily-sync`) and CLI tools without a builtin completer (`mise`, `kubectx`, `kubens`, `lsd`, `lazydocker`, `lazyjournal`, `zellij`).
+- **Specs**: [`home/dot_config/carapace/specs/`](../home/dot_config/carapace/specs/) holds one YAML spec per command carapace-bin doesn't know: the NREDF functions (`reload`, `yy`, `nredf_ssh`, `nredf_aqua_token_setup`, `nredf-daily-sync`) and CLI tools without a builtin completer (`mise`, `kubectx`, `kubens`, `lsd`, `lazydocker`, `lazyjournal`, `zellij`, `ssc`).
 - **Aliases**: bash can't complete an alias through its target, so every alias in `home/.chezmoidata/aliases.yaml` whose target needs it (`k`, `kctx`/`ctx`, `kns`/`ns`, `lzg`/`lg`, `lzd`, `lzj`/`lj`, `ll`/`la`/`tree`, `pst`) has its own thin spec that bridges to the target with `$carapace.bridge.CarapaceBin([target])`. A spec's `aliases:` field does not help here: it only names subcommand aliases and never registers a top-level command.
 - **Cobra bridges**: [`home/dot_config/carapace/choices/`](../home/dot_config/carapace/choices/) makes carapace ask `flux`, `oras`, `stern`, `velero` and `yq` for their own completions (the same files `carapace --choice flux/cobra@bridge` writes).
 - **Cache lag**: bash, zsh, fish and PowerShell only complete command names that were listed in carapace's init snippet, which is cached for 24 hours. A **new** spec or choice therefore appears only after `reload -c` (or the next daily refresh); edits to an existing spec apply immediately. Nushell's snippet is a generic external completer, so it picks up new specs at once.
@@ -221,6 +221,7 @@ NREDF guarantees that common development commands behave identically regardless 
 | `vim` / `vi` | `nvim` | Neovim editor, gated on `nvim` |
 | `du` | `dust` | Modern disk usage analyzer, gated on `dust` — **not aliased in Nushell**, see below |
 | `df` | `duf` | Modern disk free space viewer, gated on `duf` |
+| `ssh` | `ssc ssh` | The real `ssh`, but [ssc](https://github.com/NemesisRE/ssc) remembers when a host was last connected, gated on `ssc` — only at the prompt: scripts, `git`, `scp` and `rsync` still run `ssh` itself |
 | `lzg` / `lg` | `lazygit` | Terminal UI for Git |
 | `lzd` | `lazydocker` | Terminal UI for Docker and Docker Compose |
 | `lzj` / `lj` | `lazyjournal` | Terminal UI for multi-source log viewing & filtering |
@@ -238,7 +239,7 @@ NREDF guarantees that common development commands behave identically regardless 
 | `zi` | `zoxide query -i` | Interactive fuzzy search directory selection |
 
 > [!NOTE]
-> Nushell's `cd` is never replaced by zoxide (zoxide has no `nushell`-target `cd` integration upstream) — `z`/`zi` still work identically to every other shell here. Nushell's own `ls`/`du`/`help` are structured builtins (they return tables consumed in pipelines); `ls` is shadowed by the `lsd` alias here anyway, same as every other shell, but `du` deliberately is not — see "Known Parity Exceptions" below. `help` isn't aliased to `tldr` in *any* shell here (not just Nushell): it's a real, actively-used builtin/function in bash, fish and PowerShell too, not only nu's structured-table case, so aliasing it would shadow all three — run `tldr <command>` directly instead. `cat`/`vim`/`vi`/`df` are not nu builtins, so they get the same requires-gated behavior as every other shell (hand-written `def --wrapped` fallbacks in Nushell's case, since a `requires`-gated group can't be plain data-driven there — see `.chezmoidata/aliases.yaml`).
+> Nushell's `cd` is never replaced by zoxide (zoxide has no `nushell`-target `cd` integration upstream) — `z`/`zi` still work identically to every other shell here. Nushell's own `ls`/`du`/`help` are structured builtins (they return tables consumed in pipelines); `ls` is shadowed by the `lsd` alias here anyway, same as every other shell, but `du` deliberately is not — see "Known Parity Exceptions" below. `help` isn't aliased to `tldr` in *any* shell here (not just Nushell): it's a real, actively-used builtin/function in bash, fish and PowerShell too, not only nu's structured-table case, so aliasing it would shadow all three — run `tldr <command>` directly instead. `cat`/`vim`/`vi`/`df`/`ssh` are not nu builtins, so they get the same requires-gated behavior as every other shell (hand-written `def --wrapped` fallbacks in Nushell's case, since a `requires`-gated group can't be plain data-driven there — see `.chezmoidata/aliases.yaml`).
 >
 > PowerShell also has its own `which`/`touch` fallback functions (filling a real Windows gap: neither binary exists there) and `md5`/`sha1`/`sha256` convenience wrappers around `Get-FileHash` (`Functions/Functions.ps1`). These aren't in the table above because they're functions, not aliases to another tool, and Unix shells already have real `touch`/hashing tools natively — see "Known Parity Exceptions" below.
 
