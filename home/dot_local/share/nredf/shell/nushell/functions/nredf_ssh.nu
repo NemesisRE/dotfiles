@@ -79,18 +79,21 @@ def --env --wrapped nredf-sshpass-totp [...args] {
         return
     }
 
+    # See the bash version: `ssc ssh` remembers when a host was last connected.
+    let ssh_cmd = (if (which ssc | is-empty) { ["ssh"] } else { ["ssc" "ssh"] })
+
     let parsed = (nredf-ssh-destination ($args | each { into string }))
     let host = $parsed.host
     # No destination (e.g. `nredf-ssh -V`): nothing to look up.
     if ($host | is-empty) {
-        ^ssh ...$args
+        ^($ssh_cmd | first) ...($ssh_cmd | skip 1) ...$args
         return
     }
     let g_opts = (if ($parsed.config | is-empty) { [] } else { ["-F" $parsed.config] })
 
     let host_cfg_result = (^ssh ...$g_opts -G $host | complete)
     if $host_cfg_result.exit_code != 0 {
-        ^ssh ...$args
+        ^($ssh_cmd | first) ...($ssh_cmd | skip 1) ...$args
         return
     }
     let host_cfg = $host_cfg_result.stdout
@@ -115,7 +118,7 @@ def --env --wrapped nredf-sshpass-totp [...args] {
     }
 
     if ($totp_itemid | is-empty) {
-        ^ssh ...$args
+        ^($ssh_cmd | first) ...($ssh_cmd | skip 1) ...$args
         return
     }
 
@@ -139,13 +142,13 @@ def --env --wrapped nredf-sshpass-totp [...args] {
 
     let totp = $item_totp
     if ($totp | is-empty) {
-        ^ssh ...$args
+        ^($ssh_cmd | first) ...($ssh_cmd | skip 1) ...$args
     } else {
         # Unset SSH_ASKPASS to prevent GUI password prompts from interfering
         # with sshpass, which needs to handle password input directly via
         # stdin/the controlling terminal.
         with-env {SSH_ASKPASS: "" SSH_ASKPASS_REQUIRE: "" DISPLAY: ""} {
-            ^sshpass -p $totp ssh ...$args
+            ^sshpass -p $totp ...$ssh_cmd ...$args
         }
     }
 }

@@ -32,6 +32,9 @@
 #    - Invokes ssh via `sshpass -p "<totp>" ssh ...`
 # 4) If no TOTP_ITEMID is present, runs plain `ssh ...`
 #
+# If ssc (SSH Session Console) is installed, every connection runs as
+# `ssc ssh ...`, so that ssc knows when a host was last connected.
+#
 # Requirements
 # - ssh, sshpass, awk
 # - Bitwarden CLI (`bw`) if TOTP is used
@@ -167,6 +170,11 @@ function _nredf_sshpass_totp() {
     return 1
   fi
 
+  # `ssc ssh` runs the real ssh with the same arguments and remembers when the
+  # host was last connected. An alias would not reach the ssh behind sshpass.
+  local -a ssh_cmd=(ssh)
+  command -v ssc &>/dev/null && ssh_cmd=(ssc ssh)
+
   local parsed host cfg_file
   parsed="$(_nredf_ssh_destination "$@")"
   cfg_file="${parsed%%$'\n'*}"
@@ -174,7 +182,7 @@ function _nredf_sshpass_totp() {
 
   # No destination (e.g. `nredf_ssh -V`): nothing to look up.
   if [[ -z "${host}" ]]; then
-    ssh "$@"
+    "${ssh_cmd[@]}" "$@"
     return $?
   fi
 
@@ -182,7 +190,7 @@ function _nredf_sshpass_totp() {
   [[ -n "${cfg_file}" ]] && g_opts=(-F "${cfg_file}")
 
   local host_cfg proxyjump pj_first pj_cfg totp_itemid=""
-  host_cfg="$(ssh "${g_opts[@]}" -G "${host}" 2>/dev/null)" || { ssh "$@"; return $?; }
+  host_cfg="$(ssh "${g_opts[@]}" -G "${host}" 2>/dev/null)" || { "${ssh_cmd[@]}" "$@"; return $?; }
 
   proxyjump=$(awk 'tolower($1)=="proxyjump" && $2!="none"{print $2; exit}' <<< "${host_cfg}")
   if [[ -n "${proxyjump}" ]]; then
@@ -204,7 +212,7 @@ function _nredf_sshpass_totp() {
   fi
 
   if [[ -z "${totp_itemid}" ]]; then
-    ssh "$@"
+    "${ssh_cmd[@]}" "$@"
     return $?
   fi
 
@@ -235,11 +243,11 @@ function _nredf_sshpass_totp() {
   esac
 
   if [[ -z "${item_totp}" ]]; then
-    ssh "$@"
+    "${ssh_cmd[@]}" "$@"
   else
     # Unset SSH_ASKPASS to prevent GUI password prompts from interfering with sshpass
     # sshpass needs to handle password input directly via stdin/controlling terminal
-    env SSH_ASKPASS="" SSH_ASKPASS_REQUIRE="" DISPLAY="" sshpass -p "${item_totp}" ssh "$@"
+    env SSH_ASKPASS="" SSH_ASKPASS_REQUIRE="" DISPLAY="" sshpass -p "${item_totp}" "${ssh_cmd[@]}" "$@"
   fi
 }
 

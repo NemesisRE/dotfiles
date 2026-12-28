@@ -78,13 +78,17 @@ function _nredf_sshpass_totp
         return 1
     end
 
+    # See the bash version: `ssc ssh` remembers when a host was last connected.
+    set -l ssh_cmd ssh
+    type -q ssc; and set ssh_cmd ssc ssh
+
     set -l parsed (_nredf_ssh_destination $argv)
     set -l cfg_file "$parsed[1]"
     set -l host "$parsed[2]"
 
     # No destination (e.g. `nredf_ssh -V`): nothing to look up.
     if test -z "$host"
-        ssh $argv
+        $ssh_cmd $argv
         return $status
     end
 
@@ -93,7 +97,7 @@ function _nredf_sshpass_totp
 
     set -l host_cfg (ssh $g_opts -G "$host" 2>/dev/null)
     if test -z "$host_cfg"
-        ssh $argv
+        $ssh_cmd $argv
         return $status
     end
 
@@ -117,7 +121,7 @@ function _nredf_sshpass_totp
     end
 
     if test -z "$totp_itemid"
-        ssh $argv
+        $ssh_cmd $argv
         return $status
     end
 
@@ -143,12 +147,12 @@ function _nredf_sshpass_totp
     end
 
     if test -z "$item_totp"
-        ssh $argv
+        $ssh_cmd $argv
     else
         # Unset SSH_ASKPASS to prevent GUI password prompts from interfering
         # with sshpass, which needs to handle password input directly via
         # stdin/the controlling terminal.
-        env SSH_ASKPASS= SSH_ASKPASS_REQUIRE= DISPLAY= sshpass -p "$item_totp" ssh $argv
+        env SSH_ASKPASS= SSH_ASKPASS_REQUIRE= DISPLAY= sshpass -p "$item_totp" $ssh_cmd $argv
     end
 end
 

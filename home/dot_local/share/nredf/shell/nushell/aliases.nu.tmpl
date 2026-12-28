@@ -15,7 +15,7 @@
 # leaves `foo` undefined afterward). So conditional tool-presence checks
 # below happen *inside* an unconditionally-defined wrapper, at call time,
 # not around the definition itself.
-{{- /* The plain-alias block below is generated from .chezmoidata/aliases.yaml's nredf_aliases (entries with `nu: true`); the `def`s after it from that file's nredf_commands (`nu_def` field, always rendered with `--env` — see that file's own comment) — keep bash/fish/nu in sync. The hand-written `def --wrapped` block right below (ls/ll/la/tree, pst, cat, vim/vi, df) covers every `requires`-gated group in that same data file except du, which is deliberately never wrapped here at all — see aliases.yaml's header comment. There is no `help` group at all in any shell — see that group's own comment in aliases.yaml. */}}
+{{- /* The plain-alias block below is generated from .chezmoidata/aliases.yaml's nredf_aliases (entries with `nu: true`); the `def`s after it from that file's nredf_commands (`nu_def` field, always rendered with `--env` — see that file's own comment) — keep bash/fish/nu in sync. The hand-written `def --wrapped` block right below (ls/ll/la/tree, pst, cat, vim/vi, df, ssh) covers every `requires`-gated group in that same data file except du, which is deliberately never wrapped here at all — see aliases.yaml's header comment. There is no `help` group at all in any shell — see that group's own comment in aliases.yaml. */}}
 
 def --wrapped ls [...args] {
     if (which lsd | is-empty) {
@@ -63,6 +63,13 @@ def --wrapped df [...args] {
         ^df ...$args
     } else {
         ^duf ...$args
+    }
+}
+def --wrapped ssh [...args] {
+    if (which ssc | is-empty) {
+        ^ssh ...$args
+    } else {
+        ^ssc ssh ...$args
     }
 }
 {{ range .nredf_aliases.groups }}

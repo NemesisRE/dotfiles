@@ -7,7 +7,8 @@ if (Get-Command {{ $requires }} -ErrorAction SilentlyContinue) {
 {{- $cmd := .command }}
 {{- range .names }}
 {{- if contains " " $cmd }}
-  function {{ . }} { {{ $cmd }} @args }
+  {{- /* @args alone would drop piped input, as in `Get-Content key.pub | ssh host ...`. */}}
+  function {{ . }} { if ($MyInvocation.ExpectingInput) { $input | {{ $cmd }} @args } else { {{ $cmd }} @args } }
 {{- else }}
   Set-Alias -Name {{ . }} -Value {{ $cmd }} -Option AllScope -Force
 {{- end }}
