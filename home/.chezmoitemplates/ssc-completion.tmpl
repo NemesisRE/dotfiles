@@ -1,0 +1,16 @@
+{{- /*
+  Renders the completion that the installed ssc (SSH Session Console,
+  https://github.com/NemesisRE/ssc) prints for .target, or nothing if ssc is
+  missing or too old to know `ssc completion`. `exec` only reports failure,
+  `output` would abort the whole apply. ~/.local/bin is searched too, because
+  chezmoi may run with a PATH that lacks it.
+
+  `ssh` is an alias for `ssc ssh` (home/.chezmoidata/aliases.yaml), and zsh and
+  lig complete an alias through its target, so callers need a fallback that
+  hands `ssc ssh` over to ssh: without it, `ssh <Tab>` would offer no hosts.
+  Usage: {{ includeTemplate "ssc-completion.tmpl" (dict "target" "carapace" "chezmoi" .chezmoi) }}
+*/ -}}
+{{- $ssc := lookPath "ssc" | default (findExecutable "ssc" (list (joinPath .chezmoi.homeDir ".local" "bin"))) -}}
+{{- if and $ssc (exec $ssc "completion" .target) -}}
+{{ output $ssc "completion" .target | trim }}
+{{- end -}}

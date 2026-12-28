@@ -1,0 +1,15 @@
+{{- /* Printed by the installed ssc on every apply; see .chezmoitemplates/ssc-completion.tmpl. */ -}}
+{{- if .shell.lig.enabled -}}
+{{- with includeTemplate "ssc-completion.tmpl" (dict "target" "lig" "chezmoi" .chezmoi) -}}
+{{ . }}
+{{ else -}}
+# Fallback: `chezmoi apply` found no ssc that knows `ssc completion lig`.
+name = "ssc"
+description = "SSH Session Console"
+
+[[subcommands]]
+name = "ssh"
+description = "run ssh and remember when you connected to which host"
+loadSpec = "ssh"
+{{ end -}}
+{{- end -}}
