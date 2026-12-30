@@ -34,7 +34,7 @@ packages:
     tags:
       - default
       - required
-  - name: junegunn/fzf@v0.76.0 # renovate: depName=junegunn/fzf
+  - name: junegunn/fzf@v0.77.0 # renovate: depName=junegunn/fzf
     tags:
       - default
       - required
@@ -87,7 +87,7 @@ packages:
     tags:
       - default
       - required
-  - name: charmbracelet/glow@v3.1.0 # renovate: depName=charmbracelet/glow
+  - name: charmbracelet/glow@v3.1.1 # renovate: depName=charmbracelet/glow
     tags:
       - default
   - name: muesli/duf@v0.9.1 # renovate: depName=muesli/duf
@@ -126,7 +126,7 @@ packages:
   - name: anthropics/claude-code@v2.1.358 # renovate: depName=anthropics/claude-code
     tags:
       - default
-  - name: google-antigravity/antigravity-cli@1.6.4 # renovate: depName=google-antigravity/antigravity-cli
+  - name: google-antigravity/antigravity-cli@1.6.5 # renovate: depName=google-antigravity/antigravity-cli
     tags:
       - default
   - name: jqlang/jq@jq-1.8.1 # renovate: depName=jqlang/jq
@@ -177,7 +177,7 @@ packages:
   - name: sharkdp/hyperfine@v2.0.0 # renovate: depName=sharkdp/hyperfine
     tags:
       - default
-  - name: jdx/mise@v2026.12.20 # renovate: depName=jdx/mise
+  - name: jdx/mise@v2026.12.21 # renovate: depName=jdx/mise
     tags:
       - default
       - required
