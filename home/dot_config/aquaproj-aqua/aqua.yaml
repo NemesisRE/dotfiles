@@ -30,7 +30,7 @@ packages:
       # no package-name filter, only `-t`/tag-based filtering) to nu-check
       # the rendered nu templates without pulling in the rest of aqua.yaml.
       - ci-lint
-  - name: atuinsh/atuin@v18.29.0 # renovate: depName=atuinsh/atuin
+  - name: atuinsh/atuin@v18.30.0 # renovate: depName=atuinsh/atuin
     tags:
       - default
       - required
@@ -72,7 +72,7 @@ packages:
     tags:
       - default
       - required
-  - name: dandavison/delta@0.25.0 # renovate: depName=dandavison/delta
+  - name: dandavison/delta@0.26.3 # renovate: depName=dandavison/delta
     tags:
       - default
       - required
@@ -126,7 +126,7 @@ packages:
   - name: anthropics/claude-code@v2.1.358 # renovate: depName=anthropics/claude-code
     tags:
       - default
-  - name: google-antigravity/antigravity-cli@1.6.5 # renovate: depName=google-antigravity/antigravity-cli
+  - name: google-antigravity/antigravity-cli@1.6.6 # renovate: depName=google-antigravity/antigravity-cli
     tags:
       - default
   - name: jqlang/jq@jq-1.8.1 # renovate: depName=jqlang/jq
@@ -163,7 +163,7 @@ packages:
   - name: smallstep/cli@v0.31.1 # renovate: depName=smallstep/cli
     tags:
       - default
-  - name: yetidevworks/drydock@v1.4.3 # renovate: depName=yetidevworks/drydock
+  - name: yetidevworks/drydock@v1.4.4 # renovate: depName=yetidevworks/drydock
     registry: local
     tags:
       - default
@@ -181,7 +181,7 @@ packages:
   - name: sharkdp/hyperfine@v2.0.0 # renovate: depName=sharkdp/hyperfine
     tags:
       - default
-  - name: jdx/mise@v2026.12.21 # renovate: depName=jdx/mise
+  - name: jdx/mise@v2026.12.22 # renovate: depName=jdx/mise
     tags:
       - default
       - required
@@ -239,7 +239,7 @@ packages:
   - name: fluxcd/flux2@v2.10.2 # renovate: depName=fluxcd/flux2
     tags:
       - k8s
-  - name: helmfile/helmfile@v1.9.0 # renovate: depName=helmfile/helmfile
+  - name: helmfile/helmfile@v1.10.0 # renovate: depName=helmfile/helmfile
     tags:
       - k8s
   - name: helm/helm@v4.3.3 # renovate: depName=helm/helm
