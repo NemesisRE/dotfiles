@@ -30,7 +30,7 @@ packages:
       # no package-name filter, only `-t`/tag-based filtering) to nu-check
       # the rendered nu templates without pulling in the rest of aqua.yaml.
       - ci-lint
-  - name: atuinsh/atuin@v18.30.0 # renovate: depName=atuinsh/atuin
+  - name: atuinsh/atuin@v18.30.1 # renovate: depName=atuinsh/atuin
     tags:
       - default
       - required
@@ -104,7 +104,7 @@ packages:
     tags:
       - default
       - required
-  - name: fastfetch-cli/fastfetch@2.73.1 # renovate: depName=fastfetch-cli/fastfetch
+  - name: fastfetch-cli/fastfetch@2.74.0 # renovate: depName=fastfetch-cli/fastfetch
     tags:
       - default
   - name: chmln/sd@v1.1.0 # renovate: depName=chmln/sd
@@ -126,7 +126,7 @@ packages:
   - name: anthropics/claude-code@v2.1.358 # renovate: depName=anthropics/claude-code
     tags:
       - default
-  - name: google-antigravity/antigravity-cli@1.6.6 # renovate: depName=google-antigravity/antigravity-cli
+  - name: google-antigravity/antigravity-cli@1.6.7 # renovate: depName=google-antigravity/antigravity-cli
     tags:
       - default
   - name: jqlang/jq@jq-1.8.1 # renovate: depName=jqlang/jq
