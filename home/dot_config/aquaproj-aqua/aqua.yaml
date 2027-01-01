@@ -156,7 +156,7 @@ packages:
   - name: tstack/lnav@v0.14.1 # renovate: depName=tstack/lnav
     tags:
       - default
-  - name: JanDeDobbeleer/oh-my-posh@v33.6.1 # renovate: depName=JanDeDobbeleer/oh-my-posh
+  - name: JanDeDobbeleer/oh-my-posh@v33.7.0 # renovate: depName=JanDeDobbeleer/oh-my-posh
     tags:
       - default
       - required
@@ -174,14 +174,14 @@ packages:
         alias: netdoc
     tags:
       - default
-  - name: NemesisRE/ssc@v1.0.0 # renovate: depName=NemesisRE/ssc
+  - name: NemesisRE/ssc@v1.1.0 # renovate: depName=NemesisRE/ssc
     registry: local
     tags:
       - default
   - name: sharkdp/hyperfine@v2.0.0 # renovate: depName=sharkdp/hyperfine
     tags:
       - default
-  - name: jdx/mise@v2026.12.22 # renovate: depName=jdx/mise
+  - name: jdx/mise@v2026.12.23 # renovate: depName=jdx/mise
     tags:
       - default
       - required
